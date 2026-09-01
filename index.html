@@ -59,11 +59,11 @@
         <li><span class="kw">export default</span> {</li>
         <li data-out="o-head">  <span class="prop">headline</span>: <span class="str">'Custom software, built end to end'</span>,</li>
         <li data-out="o-tag">  <span class="prop">tagline</span>: <span class="str">'Web apps, mobile apps, and the systems behind them'</span>,</li>
-        <li data-out="o-svc">  <span class="prop">services</span>: [</li>
-        <li data-out="o-svc">    <span class="str">'Internal Tools &amp; Systems'</span>,</li>
-        <li data-out="o-svc">    <span class="str">'Web &amp; Mobile Development'</span>,</li>
-        <li data-out="o-svc">    <span class="str">'UI/UX Design'</span></li>
-        <li data-out="o-svc">  ],</li>
+        <li>  <span class="prop">services</span>: [</li>
+        <li data-out="o-svc-1">    <span class="str">'Internal Tools &amp; Systems'</span>,</li>
+        <li data-out="o-svc-2">    <span class="str">'Web &amp; Mobile Development'</span>,</li>
+        <li data-out="o-svc-3">    <span class="str">'UI/UX Design'</span></li>
+        <li>  ],</li>
         <li data-out="o-team">  <span class="prop">founder</span>: <span class="str">'Armani Aguiar'</span>,</li>
         <li data-out="o-team">  <span class="prop">building</span>: <span class="str">'since 2018'</span>,</li>
         <li data-out="o-mail">  <span class="prop">contact</span>: <span class="str">'bedrckcode@gmail.com'</span></li>
@@ -87,8 +87,8 @@
       <h2>Services</h2>
     </div>
 
-    <div class="svc out" id="o-svc">
-      <div class="svc-row">
+    <div class="svc">
+      <div class="svc-row out" id="o-svc-1">
         <div>
           <p class="svc-tag m">Internal</p>
           <h3>Internal Tools &amp; Systems</h3>
@@ -96,7 +96,7 @@
         <p class="prose">Internal tools, integrations, and the data systems your business runs on.</p>
       </div>
 
-      <div class="svc-row svc-row--app">
+      <div class="svc-row svc-row--app out" id="o-svc-2">
         <div>
           <p class="svc-tag m">Web &amp; Mobile</p>
           <h3>Web &amp; Mobile Development</h3>
@@ -104,7 +104,7 @@
         <p class="prose">Web and mobile apps, from the first line of code to release.</p>
       </div>
 
-      <div class="svc-row svc-row--ui">
+      <div class="svc-row svc-row--ui out" id="o-svc-3">
         <div>
           <p class="svc-tag m">Design</p>
           <h3>UI/UX Design</h3>

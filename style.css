@@ -33,7 +33,6 @@
 
   --hl: #fff5d6;          /* the link between source and output */
   --hover: #eeeee9;
-  --row-hover: #f6f6f2;
   --select: #dbebfa;
   --line-num: #c3c3bc;
 
@@ -58,7 +57,6 @@
   --chrome: #1c2026;
   --line: #2b3138;
   --hover: #232830;
-  --row-hover: #1a1e23;
 
   --ink: #e7eaee;
   --ink-2: #a3abb5;
@@ -380,12 +378,10 @@ section { position: relative; z-index: 1; scroll-margin-top: var(--tab-h); }
   margin-left: var(--gut);
   --measure: 62ch;
   padding: clamp(1.3rem, 2.8vw, 2rem) var(--pad);
-  transition: background-color 0.3s;
 }
 .svc-row + .svc-row { border-top: 1px solid var(--line); }
 .svc-row--app { --c: var(--chalk); }
 .svc-row--ui { --c: var(--blue); }
-.svc-row:hover { background: var(--row-hover); }
 
 .svc-row::before {
   content: '';
