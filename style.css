@@ -176,13 +176,15 @@ h3 { font-size: clamp(1.02rem, 1.6vw, 1.28rem); }
 .tab:hover { color: var(--ink); background: var(--hover); }
 .tab.on { background: var(--paper); color: var(--ink); border-bottom-color: var(--blue); font-weight: 500; }
 
+/* Sits at the right end of the status bar. 26px keeps the bar's height while
+   still clearing the 24px minimum tap target. */
 .theme {
-  margin-left: auto;
-  flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: var(--tab-h);
-  border-left: 1px solid var(--line);
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 4px;
   color: var(--ink-3);
   transition: color 0.2s, background-color 0.2s;
 }
@@ -328,7 +330,9 @@ h3 { font-size: clamp(1.02rem, 1.6vw, 1.28rem); }
   position: absolute;
   left: 0; right: 0; top: 50%;
   transform: translateY(-50%);
-  height: 24px;
+  /* 26, not 24: the 20px box plus a 24px centred overlay lands on 23px of
+     real hit area once rounded, a pixel short of the 24px minimum. */
+  height: 26px;
 }
 
 .ln::after {
@@ -454,7 +458,7 @@ section { position: relative; z-index: 1; scroll-margin-top: var(--tab-h); }
   margin-left: var(--gut);
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.5rem;
   min-height: var(--status-h);
-  padding: 0.75rem var(--pad);
+  padding: 0.6rem var(--pad);
   border-top: 1px solid var(--line);
   background: var(--chrome);
   font-family: var(--mono); font-size: 0.67rem; color: var(--ink-3);
@@ -498,7 +502,10 @@ section { position: relative; z-index: 1; scroll-margin-top: var(--tab-h); }
   .svc-row { grid-template-columns: minmax(0, 1fr); }
   .person { grid-template-columns: minmax(0, 1fr); }
   .plate { max-width: 112px; }
+  /* The bar wraps here, so .push stops pulling right. Move the auto margin
+     to the toggle so it still lands at the right edge of its row. */
   .status .push { margin-left: 0; }
+  .theme { margin-left: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
