@@ -499,6 +499,11 @@ section { position: relative; z-index: 1; scroll-margin-top: var(--tab-h); }
 
 @media (max-width: 720px) {
   :root { --gut: 38px; }
+
+  /* Tabs fill the bar instead of leaving dead chrome to the right. flex-basis
+     stays auto so longer filenames keep more room than short ones. */
+  .tabs { flex: 1; }
+  .tab { flex: 1 1 auto; justify-content: center; }
   .svc-row { grid-template-columns: minmax(0, 1fr); }
   .person { grid-template-columns: minmax(0, 1fr); }
   .plate { max-width: 112px; }
