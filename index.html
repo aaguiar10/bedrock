@@ -1,133 +1,277 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bedrock Software</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();</script>
+<title>Bedrock Software | Custom software, built end to end</title>
+<meta name="description" content="Bedrock Software builds custom software, web apps, and mobile apps, designed and built end to end by one engineer. Building since 2018.">
+<meta name="theme-color" content="#fbfbf9">
+<link rel="canonical" href="https://bdrk.software/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bdrk.software/">
+<meta property="og:title" content="Bedrock Software">
+<meta property="og:description" content="Web apps, mobile apps, and the systems behind them. Building since 2018.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='3' y='21.5' width='30' height='9' rx='1.6' fill='%237F8F9D'/%3E%3Crect x='6.5' y='12.5' width='23' height='7.5' rx='1.4' fill='%23B3BEC7'/%3E%3Crect x='9.5' y='5' width='17' height='6' rx='1.2' fill='%234AA0E8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <div class="container header-content">
-            <a href="/" class="logo">
-                <svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <title>Bedrock Software Logo</title>
-                    <desc>Three stacked blocks, representing a bedrock foundation and software building blocks.</desc>
-                    <rect class="logo-bottom" x="3" y="22" width="30" height="8" fill="#8A9BA8" rx="1.5"/> <!-- Bottom block -->
-                    <rect class="logo-middle" x="6" y="13" width="24" height="8" fill="#D1D7DB" rx="1.5"/> <!-- Middle block -->
-                    <rect class="logo-top" x="9" y="4" width="18" height="8" fill="#52A8F0" rx="1.5"/>     <!-- Top block -->
-                </svg>
-                <span class="logo-text-container">
-                  Bedrock Software
-                </span>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Brand mark, defined once. Weighted heights, radius scaled per bar,
+     eased 7/6 taper, optically centred for a bottom-heavy form. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 36 36">
+    <title>Bedrock Software</title>
+    <desc>Three stacked blocks, tapering upward.</desc>
+    <rect x="3" y="21.5" width="30" height="9" rx="1.6" fill="#7F8F9D"/>
+    <rect x="6.5" y="12.5" width="23" height="7.5" rx="1.4" fill="#B3BEC7"/>
+    <rect x="9.5" y="5" width="17" height="6" rx="1.2" fill="#4AA0E8"/>
+  </symbol>
+</svg>
+
+<header class="tabbar">
+  <a class="brand" href="#home" aria-label="Bedrock Software, home">
+    <svg width="22" height="22" aria-hidden="true"><use href="#mark"/></svg>
+  </a>
+  <nav class="tabs" aria-label="Primary">
+    <a class="tab" href="#home" data-spy>bedrock.ts</a>
+    <a class="tab" href="#services" data-spy>services.ts</a>
+    <a class="tab" href="#team" data-spy>team.ts</a>
+    <a class="tab" href="#contact" data-spy>contact.ts</a>
+  </nav>
+
+  <button class="theme" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+    <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M8 1.6a6.4 6.4 0 0 0 0 12.8z" fill="currentColor"/>
+    </svg>
+  </button>
+</header>
+
+<main id="main">
+
+  <!-- Split pane: the config on the left produces the page on the right.
+       Hovering either half highlights its counterpart. -->
+  <section id="home" class="hero">
+    <div class="split">
+      <ol class="pane-src">
+        <li><span class="com">// bdrk.software, est. 2023</span></li>
+        <li><span class="kw">export default</span> {</li>
+        <li data-out="o-head">  <span class="prop">headline</span>: <span class="str">'Custom software, built end to end'</span>,</li>
+        <li data-out="o-tag">  <span class="prop">tagline</span>: <span class="str">'Web apps, mobile apps, and the systems behind them'</span>,</li>
+        <li data-out="o-svc">  <span class="prop">services</span>: [</li>
+        <li data-out="o-svc">    <span class="str">'Internal Tools &amp; Systems'</span>,</li>
+        <li data-out="o-svc">    <span class="str">'Web &amp; Mobile Development'</span>,</li>
+        <li data-out="o-svc">    <span class="str">'UI/UX Design'</span></li>
+        <li data-out="o-svc">  ],</li>
+        <li data-out="o-team">  <span class="prop">founder</span>: <span class="str">'Armani Aguiar'</span>,</li>
+        <li data-out="o-team">  <span class="prop">building</span>: <span class="str">'since 2018'</span>,</li>
+        <li data-out="o-mail">  <span class="prop">contact</span>: <span class="str">'bedrckcode@gmail.com'</span></li>
+        <li>}</li>
+      </ol>
+
+      <div class="pane-out">
+        <h1 class="out" id="o-head">Custom software, built end to end</h1>
+        <p class="prose out" id="o-tag">Web apps, mobile apps, and the systems behind them</p>
+        <div class="actions">
+          <a href="#contact" class="btn">Get in Touch</a>
+          <a href="#services" class="ln">Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>Services</h2>
+    </div>
+
+    <div class="svc out" id="o-svc">
+      <div class="svc-row">
+        <div>
+          <p class="svc-tag m">Internal</p>
+          <h3>Internal Tools &amp; Systems</h3>
+        </div>
+        <p class="prose">Internal tools, integrations, and the data systems your business runs on.</p>
+      </div>
+
+      <div class="svc-row svc-row--app">
+        <div>
+          <p class="svc-tag m">Web &amp; Mobile</p>
+          <h3>Web &amp; Mobile Development</h3>
+        </div>
+        <p class="prose">Web and mobile apps, from the first line of code to release.</p>
+      </div>
+
+      <div class="svc-row svc-row--ui">
+        <div>
+          <p class="svc-tag m">Design</p>
+          <h3>UI/UX Design</h3>
+        </div>
+        <p class="prose">Designed as it's built, so what you approve is what ships.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>Who you'll work with</h2>
+    </div>
+
+    <div class="body">
+      <div class="person out" id="o-team">
+        <div class="plate" aria-hidden="true"><span>AA</span></div>
+        <div class="person-body">
+          <h3>Armani Aguiar</h3>
+          <p class="m">Founder</p>
+          <p class="prose">Software engineer building professionally since 2018, with experience in data analysis and UX design. Passionate about financial markets, music, and digital design.</p>
+          <ul class="spec">
+            <li>Full Stack</li>
+            <li>Data Analysis</li>
+            <li>UX Design</li>
+          </ul>
+          <p class="person-link">
+            <a class="ln" href="https://www.linkedin.com/in/armani-aguiar/" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+              <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
             </a>
-            <nav>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#team">Team</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
+          </p>
         </div>
-    </header>
+      </div>
+    </div>
+  </section>
 
-    <section id="home" class="hero">
-        <div class="container hero-content">
-            <svg class="hero-logo" width="72" height="72" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <title>Bedrock Software Logo</title>
-                <desc>Three stacked blocks, representing a bedrock foundation and software building blocks.</desc>
-                <rect class="logo-bottom" x="3" y="22" width="30" height="8" fill="#8A9BA8" rx="1.5"></rect> <!-- Bottom block -->
-                <rect class="logo-middle" x="6" y="13" width="24" height="8" fill="#D1D7DB" rx="1.5"></rect> <!-- Middle block -->
-                <rect class="logo-top" x="9" y="4" width="18" height="8" fill="#52A8F0" rx="1.5"></rect>     <!-- Top block  -->
-            </svg>
-            <h1>Building Tomorrow's Technology</h1>
-            <p>Innovative software to help you achieve your goals</p>
-            <a href="#contact" class="btn">Get in Touch</a>
-        </div>
-    </section>
+  <section id="contact">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>Start a project</h2>
+    </div>
 
-    <section id="services">
-        <div class="container">
-            <h2>Our Services</h2>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">💻</div>
-                    <h3>Custom Software Development</h3>
-                    <p>
-                        Tailored software solutions designed to meet your specific business objectives and drive growth.
-                    </p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🌐</div>
-                    <h3>Web Application Development</h3>
-                    <p>
-                        Responsive, scalable web applications that provide seamless user
-                        experiences across all devices.
-                    </p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🎨</div>
-                    <h3>UI/UX Design</h3>
-                    <p>
-                        User-centered design that enhances user satisfaction, improves
-                        product usability, and creates lasting impressions.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="body">
+      <a class="mailto out" id="o-mail" href="mailto:bedrckcode@gmail.com">bedrckcode@gmail.com</a>
+      <p><button class="ln copy" type="button" data-copy="bedrckcode@gmail.com">Copy address</button></p>
+    </div>
+  </section>
 
-    <section id="team">
-        <div class="container">
-            <h2>Our Team</h2>
-            <div class="team-grid">
-                <a href="https://www.linkedin.com/in/armani-aguiar/" target="_blank" rel="noopener noreferrer" class="team-member">
-                    <div class="team-member-avatar">AA</div>
-                    <h3>Armani Aguiar</h3>
-                    <div class="role">CEO &amp; Founder</div>
-                    <div class="description">
-                        Full Stack Developer with 5+ years of experience in software development, data analysis, and UX design. 
-                        Passionate about financial markets, music, and digital design.
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
+</main>
 
-    <section id="contact">
-        <div class="container">
-            <h2>Contact Us</h2>
-            <div
-                class="contact-content"
-                style="display: flex; justify-content: center; align-items: center;" 
-            >
-                <div class="contact-info" style="text-align: center;">
-                    <p><a href="mailto:bedrckcode@gmail.com">bedrckcode@gmail.com</a></p>
-                </div>
-            </div>
-        </div>
-    </section>
+<footer class="status">
+  <span>bdrk.software</span>
+  <span>Est. 2023</span>
+  <span class="push">&copy; <span data-year>2026</span> Bedrock Software</span>
+</footer>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Bedrock Software</p>
-            <p>Providing innovative software since 2023</p>
-        </div>
-    </footer>
-    <script>
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
+<script>
+(function () {
+  var d = document;
+  var sections = Array.prototype.slice.call(d.querySelectorAll('main section[id]'));
+  var tabs = Array.prototype.slice.call(d.querySelectorAll('[data-spy]'));
+  var ticking = false;
 
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
+  function update() {
+    ticking = false;
+    var probe = window.scrollY + window.innerHeight * 0.35;
+    var current = sections.length ? sections[0].id : '';
+    sections.forEach(function (s) {
+      if (s.getBoundingClientRect().top + window.scrollY <= probe) current = s.id;
+    });
+
+    /* At the bottom of the page the probe can still sit in the second-to-last
+       section, leaving the nav highlighting the wrong one. If we cannot scroll
+       further, the last section is the one being read. */
+    if (sections.length &&
+        window.innerHeight + window.scrollY >= d.documentElement.scrollHeight - 2) {
+      current = sections[sections.length - 1].id;
+    }
+    tabs.forEach(function (a) {
+      a.classList.toggle('on', a.getAttribute('href') === '#' + current);
+    });
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+
+  /* Link each source line to the thing it produces, both directions */
+  Array.prototype.slice.call(d.querySelectorAll('[data-out]')).forEach(function (line) {
+    var target = d.getElementById(line.getAttribute('data-out'));
+    if (!target) return;
+    function on() { line.classList.add('hl'); target.classList.add('hl'); }
+    function off() { line.classList.remove('hl'); target.classList.remove('hl'); }
+    [line, target].forEach(function (el) {
+      el.addEventListener('mouseenter', on);
+      el.addEventListener('mouseleave', off);
+      el.addEventListener('focusin', on);
+      el.addEventListener('focusout', off);
+    });
+  });
+
+  /* Theme toggle. The initial value is already applied by the inline head
+     script, so this only handles switching and persistence. */
+  var root = d.documentElement;
+  var toggle = d.querySelector('[data-theme-toggle]');
+  if (toggle) {
+    var applyTheme = function (t) {
+      root.setAttribute('data-theme', t);
+      try { localStorage.setItem('theme', t); } catch (err) {}
+      toggle.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      toggle.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      var meta = d.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', t === 'dark' ? '#15181c' : '#fbfbf9');
+    };
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+    toggle.addEventListener('click', function () {
+      applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  var yearEl = d.querySelector('[data-year]');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  var copyBtn = d.querySelector('[data-copy]');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var value = copyBtn.getAttribute('data-copy');
+      var label = copyBtn.textContent;
+
+      function done() {
+        copyBtn.classList.add('done');
+        copyBtn.textContent = 'Copied';
+        setTimeout(function () {
+          copyBtn.classList.remove('done');
+          copyBtn.textContent = label;
+        }, 1800);
+      }
+
+      function legacy() {
+        var t = d.createElement('textarea');
+        t.value = value;
+        t.setAttribute('readonly', '');
+        t.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+        d.body.appendChild(t);
+        t.select();
+        try { d.execCommand('copy'); done(); } catch (err) {}
+        d.body.removeChild(t);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(done).catch(legacy);
+      } else {
+        legacy();
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
