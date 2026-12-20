@@ -4,10 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();</script>
+<script>
+  // Apply a saved override before the first paint. Use the system appearance by default.
+  {
+    let theme;
+    try { theme = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = theme === 'light' || theme === 'dark'
+      ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }
+</script>
 <title>Bedrock Software | Custom software, built end to end</title>
 <meta name="description" content="Bedrock Software builds custom software, web apps, and mobile apps, designed and built end to end by one engineer. Building since 2018.">
-<meta name="theme-color" content="#fbfbf9">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://bdrk.software/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bdrk.software/">
@@ -17,260 +25,285 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='3' y='21.5' width='30' height='9' rx='1.6' fill='%237F8F9D'/%3E%3Crect x='6.5' y='12.5' width='23' height='7.5' rx='1.4' fill='%23B3BEC7'/%3E%3Crect x='9.5' y='5' width='17' height='6' rx='1.2' fill='%234AA0E8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400..800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
-
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Brand mark, defined once. Weighted heights, radius scaled per bar,
-     eased 7/6 taper, optically centred for a bottom-heavy form. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="mark" viewBox="0 0 36 36">
-    <title>Bedrock Software</title>
-    <desc>Three stacked blocks, tapering upward.</desc>
-    <rect x="3" y="21.5" width="30" height="9" rx="1.6" fill="#7F8F9D"/>
-    <rect x="6.5" y="12.5" width="23" height="7.5" rx="1.4" fill="#B3BEC7"/>
-    <rect x="9.5" y="5" width="17" height="6" rx="1.2" fill="#4AA0E8"/>
+    <rect x="3" y="21.5" width="30" height="9" rx="1.6" fill="#7f8f9d"/>
+    <rect x="6.5" y="12.5" width="23" height="7.5" rx="1.4" fill="#b3bec7"/>
+    <rect x="9.5" y="5" width="17" height="6" rx="1.2" fill="#4aa0e8"/>
+  </symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="M6.5 6.5 1 12l5.5 5.5M17.5 6.5 23 12l-5.5 5.5M14 3l-4 18"/></symbol>
+  <symbol id="mode" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18z"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5q0-2 2-2h9"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M1.5 12Q12-3.5 22.5 12 12 27.5 1.5 12Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+  <symbol id="mini" viewBox="0 0 48 48" fill="currentColor">
+    <path d="M3 29 24 39 45 29v5L24 44 3 34zM3 21 24 31 45 21v5L24 36 3 26zM3 13 24 3 45 13v5L24 28 3 18z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M3 13 24 23 45 13" stroke="currentColor" fill="none"/>
   </symbol>
 </svg>
 
-<header class="tabbar">
-  <a class="brand" href="#home" aria-label="Bedrock Software, home">
-    <svg width="22" height="22" aria-hidden="true"><use href="#mark"/></svg>
-  </a>
-  <nav class="tabs" aria-label="Primary">
-    <a class="tab" href="#home" data-spy>bedrock.ts</a>
-    <a class="tab" href="#services" data-spy>services.ts</a>
-    <a class="tab" href="#team" data-spy>team.ts</a>
-    <a class="tab" href="#contact" data-spy>contact.ts</a>
+<header>
+  <a href="#home" class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><use href="#mark"/></svg>Bedrock Software</a>
+  <nav aria-label="Site sections">
+    <a href="#home" aria-current="location">bedrock<span>.ts</span></a>
+    <a href="#services">services<span>.ts</span></a>
+    <a href="#team">team<span>.ts</span></a>
+    <a href="#contact">contact<span>.ts</span></a>
   </nav>
+  <button class="theme" type="button" aria-label="Switch appearance" hidden><svg class="icon" aria-hidden="true"><use href="#mode"/></svg></button>
 </header>
 
 <main id="main">
+  <div class="output">
+    <div class="previewbar">
+      <svg class="icon" aria-hidden="true"><use href="#eye"/></svg>Preview
+      <span>bdrk.software</span>
+    </div>
+    <div class="follow" hidden>
+      <span class="number"></span>
+      <code></code>
+      <button class="reader" type="button" aria-label="Full source" aria-controls="source">
+        <span>Full source</span>
+        <svg class="icon" aria-hidden="true"><use href="#code"/></svg>
+      </button>
+    </div>
 
-  <!-- Split pane: the config on the left produces the page on the right.
-       Hovering either half highlights its counterpart. -->
-  <section id="home" class="hero">
-    <div class="split">
-      <ol class="pane-src">
-        <li><span class="com">// bdrk.software, est. 2023</span></li>
-        <li><span class="kw">export default</span> {</li>
-        <li data-out="o-head">  <span class="prop">headline</span>: <span class="str">'Custom software, built end to end'</span>,</li>
-        <li data-out="o-tag">  <span class="prop">tagline</span>: <span class="str">'Web apps, mobile apps, and the systems behind them'</span>,</li>
-        <li>  <span class="prop">services</span>: [</li>
-        <li data-out="o-svc-1">    <span class="str">'Internal Tools &amp; Systems'</span>,</li>
-        <li data-out="o-svc-2">    <span class="str">'Web &amp; Mobile Development'</span>,</li>
-        <li data-out="o-svc-3">    <span class="str">'UI/UX Design'</span></li>
-        <li>  ],</li>
-        <li data-out="o-team">  <span class="prop">founder</span>: <span class="str">'Armani Aguiar'</span>,</li>
-        <li data-out="o-team">  <span class="prop">building</span>: <span class="str">'since 2018'</span>,</li>
-        <li data-out="o-mail">  <span class="prop">contact</span>: <span class="str">'bedrckcode@gmail.com'</span></li>
-        <li>}</li>
-      </ol>
-
-      <div class="pane-out">
-        <h1 class="out" id="o-head">Custom software, built end to end</h1>
-        <p class="prose out" id="o-tag">Web apps, mobile apps, and the systems behind them</p>
+    <section id="home">
+      <div class="intro">
+        <h1 data-key="headline">Custom software, <em>built end to end</em></h1>
+        <p class="tagline" data-key="tagline">Web apps, mobile apps, and the systems behind them</p>
         <div class="actions">
-          <a href="#contact" class="btn">Get in Touch</a>
-          <a href="#services" class="ln">Services</a>
+          <a class="primary" href="#contact">Get in Touch</a>
+          <a class="services-link" href="#services">Services</a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section id="services">
-    <div class="sec-head">
-      <span class="sec-no">01</span>
-      <h2>Services</h2>
-    </div>
+      <div class="drawing">
+        <svg class="stack" viewBox="0 0 500 400" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="face-1" x1=".1" y1=".8" x2=".76" y2=".11">
+              <stop stop-color="#91a7bd"/>
+              <stop offset=".5" stop-color="#c6d4e1"/>
+              <stop offset="1" stop-color="#e6eef7"/>
+            </linearGradient>
+            <linearGradient id="edge-1">
+              <stop stop-color="#76899d"/>
+              <stop offset=".42" stop-color="#455b73"/>
+              <stop offset=".49" stop-color="#52667b"/>
+              <stop offset=".51" stop-color="#32465e"/>
+              <stop offset=".88" stop-color="#53677d"/>
+              <stop offset="1" stop-color="#8194ac"/>
+            </linearGradient>
+            <linearGradient id="face-2" x1=".22" y1=".89" x2=".7" y2="0">
+              <stop stop-color="#e4effb"/>
+              <stop offset=".52" stop-color="#fafdff"/>
+              <stop offset="1" stop-color="#c6daee"/>
+            </linearGradient>
+            <linearGradient id="edge-2">
+              <stop stop-color="#d1dfef"/>
+              <stop offset=".42" stop-color="#a2b6cb"/>
+              <stop offset=".485" stop-color="#cadbed"/>
+              <stop offset=".52" stop-color="#738ba6"/>
+              <stop offset=".92" stop-color="#a2b6cd"/>
+              <stop offset="1" stop-color="#c2d6e7"/>
+            </linearGradient>
+            <linearGradient id="face-3" x1="0" y1=".9" x2=".85" y2=".06">
+              <stop stop-color="#1162ee"/>
+              <stop offset=".38" stop-color="#2489ff"/>
+              <stop offset=".75" stop-color="#5cb8ff"/>
+              <stop offset="1" stop-color="#85cefe"/>
+            </linearGradient>
+            <linearGradient id="edge-3">
+              <stop stop-color="#288dff"/>
+              <stop offset=".34" stop-color="#1265f4"/>
+              <stop offset=".48" stop-color="#1163f2"/>
+              <stop offset=".51" stop-color="#0643ca"/>
+              <stop offset=".87" stop-color="#0961ed"/>
+              <stop offset="1" stop-color="#2383fe"/>
+            </linearGradient>
 
-    <div class="svc">
-      <div class="svc-row out" id="o-svc-1">
-        <div>
-          <p class="svc-tag m">Internal</p>
-          <h3>Internal Tools &amp; Systems</h3>
-        </div>
-        <p class="prose">Internal tools, integrations, and the data systems your business runs on.</p>
+            <path id="face" d="M-141-8 -15-71Q0-78 15-71L141-8Q157 0 141 8L15 71Q0 78-15 71L-141 8Q-157 0-141-8Z"/>
+            <path id="edge" d="M-149 0v32q0 4 8 8l126 63q15 7 30 0l126-63q8-4 8-8V0Z"/>
+            <path id="seam" d="M-149 0q0 4 8 8l126 63q15 7 30 0l126-63q8-4 8-8"/>
+            <clipPath id="cut">
+              <use href="#face"/>
+            </clipPath>
+            <filter id="blur" x="-50%" y="-100%" width="200%" height="300%">
+              <feGaussianBlur stdDeviation="12"/>
+            </filter>
+            <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .5 -1 .5 0 0)">
+              <circle cx="1" cy="1" r=".95" fill="#1e5aa6"/>
+            </pattern>
+          </defs>
+
+          <g fill="none" stroke="var(--guide)" stroke-width="1">
+            <path d="M7 302 382 114M7 213 371 395M17 121 453 339M10 259 415 57M111 40 111 315M324 40 324 315M217 4V392" stroke-dasharray="3 5"/>
+            <path d="M13 169 337 7M30 21 457 235M6 365 404 166M71 391 473 190M13 283 237 395M190 5 482 151M33 63 33 343M402 38 402 350" opacity=".5"/>
+            <path d="M22 54h16M30 46v16M426 360h16M434 352v16M39 347h12M45 341v12M455 76h12M461 70v12" stroke="var(--dim)" stroke-width="1.3"/>
+          </g>
+
+          <use href="#face" transform="translate(215 306) scale(1.07)" filter="url(#blur)" fill="#406da3" opacity=".21"/>
+
+          <g class="slab" data-key="internal" transform="translate(212 262) scale(1.055)">
+            <g class="stratum">
+              <use href="#edge" fill="url(#edge-1)"/>
+              <use href="#face" fill="url(#face-1)" stroke="#d2dfeb" stroke-width="1.15"/>
+              <g clip-path="url(#cut)">
+                <use href="#face" fill="url(#dots)" opacity=".42"/>
+                <use href="#face" transform="translate(0 -21) scale(.83)" filter="url(#blur)" opacity=".65" fill="#405b7f"/>
+              </g>
+              <use href="#seam" transform="translate(0 26)" stroke="#142944" opacity=".48" fill="none"/>
+              <path d="M-129 26l7.5 3.75m5.5 2.75 7.5 3.75m5.5 2.75 7.5 3.75" stroke="#b3edff" stroke-width="3" stroke-linecap="round"/>
+              <path d="M78 48.5 130 22.5" stroke="#263e58" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <g class="slab" data-key="web" transform="translate(212 172) scale(.9)">
+            <g class="stratum">
+              <use href="#edge" fill="url(#edge-2)"/>
+              <use href="#face" fill="url(#face-2)" stroke="#fff" stroke-width="1.6"/>
+              <g clip-path="url(#cut)">
+                <use href="#face" transform="translate(0 -19) scale(.8)" filter="url(#blur)" opacity=".47" fill="#3175d5"/>
+                <g fill="none" stroke="#85a6cc" stroke-width=".8">
+                  <path d="m-110 7 58 29h28l34 17h22m-120-47 47 23h31l30 15h25m61-39L70 23H50L31 33m-147-35 12-6h16"/>
+                  <circle cx="-111" cy="6" r="2"/>
+                  <circle cx="32" cy="53" r="2"/>
+                  <circle cx="45" cy="44" r="2"/>
+                  <circle cx="31" cy="33" r="2"/>
+                </g>
+              </g>
+              <use href="#seam" transform="translate(0 26)" stroke="#e1efff" opacity=".75" fill="none"/>
+              <path d="M-126 26  -96 41" stroke="#eaf3ff" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <g class="slab" data-key="design" transform="translate(212 85) scale(.741)">
+            <g class="stratum">
+              <use href="#edge" fill="url(#edge-3)"/>
+              <use href="#face" fill="url(#face-3)" stroke="#9ad4ff" stroke-width="1.6"/>
+              <use href="#face" transform="scale(.927)" fill="none" stroke="#fff" opacity=".42"/>
+              <g transform="matrix(1 .5 -1 .5 0 -2)" fill="#fff">
+                <rect x="-22" y="-33" width="44" height="15.5" rx="3"/>
+                <rect x="-30" y="-13" width="60" height="19" rx="3.5"/>
+                <rect x="-39" y="10.5" width="78" height="23" rx="4"/>
+              </g>
+              <use href="#seam" transform="translate(0 28)" stroke="#75c1ff" opacity=".28" fill="none"/>
+            </g>
+          </g>
+
+          <g class="callouts" fill="none" stroke="currentColor" stroke-width="1.1">
+            <g data-key="design">
+              <path d="M291 79 335 35H377"/>
+              <circle cx="291" cy="79" r="4"/>
+            </g>
+            <g data-key="web">
+              <path d="M321 175 353 143H377"/>
+              <circle cx="321" cy="175" r="4"/>
+            </g>
+            <g data-key="internal">
+              <path d="M324 302 357 335H377"/>
+              <circle cx="324" cy="302" r="4"/>
+            </g>
+          </g>
+        </svg>
+        <a href="#design" data-key="design">Design</a>
+        <a href="#web" data-key="web">Web &amp; Mobile</a>
+        <a href="#internal" data-key="internal">Internal</a>
       </div>
 
-      <div class="svc-row svc-row--app out" id="o-svc-2">
-        <div>
-          <p class="svc-tag m">Web &amp; Mobile</p>
-          <h3>Web &amp; Mobile Development</h3>
+      <aside class="editor" aria-label="Interactive source">
+        <div class="filebar">
+          <span class="ts" aria-hidden="true">TS</span>bedrock.ts
+          <button class="reader" type="button" aria-expanded="false" aria-controls="source" hidden>
+            <span>Full source</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <path d="M10 4v16"/>
+            </svg>
+          </button>
         </div>
-        <p class="prose">Web and mobile apps, from the first line of code to release.</p>
-      </div>
-
-      <div class="svc-row svc-row--ui out" id="o-svc-3">
-        <div>
-          <p class="svc-tag m">Design</p>
-          <h3>UI/UX Design</h3>
+        <div class="lines" id="source">
+          <div class="extra"><span class="comment">// bdrk.software, est. 2023</span></div>
+          <div class="extra"><b>export default</b> {</div>
+          <a class="extra" data-key="headline" href="#home">  <strong>headline</strong>: <span class="string">'Custom software, built end to end'</span>,</a>
+          <a class="extra" data-key="tagline" href="#home">  <strong>tagline</strong>: <span class="string">'Web apps, mobile apps, and the systems behind them'</span>,</a>
+          <a data-key="services" href="#services">  <strong>services</strong>: [</a>
+          <a data-key="internal" href="#internal">    <span class="string">'Internal Tools &amp; Systems'</span>,</a>
+          <a data-key="web" href="#web">    <span class="string">'Web &amp; Mobile Development'</span>,</a>
+          <a data-key="design" href="#design">    <span class="string">'UI/UX Design'</span></a>
+          <div>  ],</div>
+          <a class="extra" data-key="person" href="#team">  <strong>founder</strong>: <span class="string">'Armani Aguiar'</span>,</a>
+          <a class="extra" data-key="person" href="#team">  <strong>building</strong>: <span class="string">'since 2018'</span>,</a>
+          <a class="extra" data-key="email" href="#contact">  <strong>contact</strong>: <span class="string">'bedrckcode@gmail.com'</span></a>
+          <div class="extra">}</div>
         </div>
-        <p class="prose">Designed as it's built, so what you approve is what ships.</p>
+        <div class="filefoot" aria-hidden="true">
+          <span>TypeScript</span><span class="location">Ln 7</span><span>UTF-8</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="services">
+      <h2 data-key="services"><span class="index" aria-hidden="true">01</span>Services</h2>
+      <div class="list">
+        <article id="internal" data-key="internal">
+          <div class="swatch" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#mini"/><path d="m3 29 21 10 21-10v5L24 44 3 34Z"/></svg></div>
+          <div class="label">
+            <span>Internal</span><h3>Internal Tools &amp; Systems</h3>
+          </div>
+          <p>Internal tools, integrations, and the data systems your business runs on.</p>
+        </article>
+        <article id="web" data-key="web">
+          <div class="swatch" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#mini"/><path d="m3 21 21 10 21-10v5L24 36 3 26Z"/></svg></div>
+          <div class="label">
+            <span>Web &amp; Mobile</span><h3>Web &amp; Mobile Development</h3>
+          </div>
+          <p>Web and mobile apps, from the first line of code to release.</p>
+        </article>
+        <article id="design" data-key="design">
+          <div class="swatch" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#mini"/><path d="M3 13 24 3 45 13v5L24 28 3 18Z"/></svg></div>
+          <div class="label">
+            <span>Design</span><h3>UI/UX Design</h3>
+          </div>
+          <p>Designed as it's built, so what you approve is what ships.</p>
+        </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="team">
-    <div class="sec-head">
-      <span class="sec-no">02</span>
-      <h2>Who you'll work with</h2>
-    </div>
-
-    <div class="body">
-      <div class="person out" id="o-team">
-        <div class="plate" aria-hidden="true"><span>AA</span></div>
-        <div class="person-body">
-          <h3>Armani Aguiar</h3>
-          <p class="m">Founder</p>
-          <p class="prose">Software engineer building professionally since 2018, with experience in data analysis and UX design. Passionate about financial markets, music, and digital design.</p>
-          <ul class="spec">
+    <section id="team">
+      <h2><span class="index" aria-hidden="true">02</span>Who you'll work with</h2>
+      <div class="person" data-key="person">
+        <div class="aa" aria-hidden="true">AA</div>
+        <div class="bio">
+          <h3>Armani Aguiar</h3><div class="role">Founder</div>
+          <p>Software engineer building professionally since 2018, with experience in data analysis and UX design. Passionate about financial markets, music, and digital design.</p>
+          <ul class="skills">
             <li>Full Stack</li>
             <li>Data Analysis</li>
             <li>UX Design</li>
           </ul>
-          <p class="person-link">
-            <a class="ln" href="https://www.linkedin.com/in/armani-aguiar/" target="_blank" rel="noopener noreferrer">
-              LinkedIn
-              <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
-            </a>
-          </p>
+          <a href="https://www.linkedin.com/in/armani-aguiar/" target="_blank" rel="noopener noreferrer" class="linkedin">
+            LinkedIn
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg>
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="contact">
-    <div class="sec-head">
-      <span class="sec-no">03</span>
-      <h2>Start a project</h2>
-    </div>
+    <section id="contact">
+      <h2><span class="index" aria-hidden="true">03</span>Start a project</h2>
+      <a data-key="email" href="mailto:bedrckcode@gmail.com">bedrckcode@gmail.com</a>
+      <button class="copy" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy address</span></button>
+    </section>
 
-    <div class="body">
-      <a class="mailto out" id="o-mail" href="mailto:bedrckcode@gmail.com">bedrckcode@gmail.com</a>
-      <p><button class="ln copy" type="button" data-copy="bedrckcode@gmail.com">Copy address</button></p>
-    </div>
-  </section>
-
+    <footer><span>bdrk.software</span><span>Est. 2023</span><span>&copy; <span data-year>2026</span> Bedrock Software</span></footer>
+  </div>
 </main>
-
-<footer class="status">
-  <span>bdrk.software</span>
-  <span>Est. 2023</span>
-  <span class="push">&copy; <span data-year>2026</span> Bedrock Software</span>
-  <button class="theme" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
-    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-      <circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
-      <path d="M8 1.6a6.4 6.4 0 0 0 0 12.8z" fill="currentColor"/>
-    </svg>
-  </button>
-</footer>
-
-<script>
-(function () {
-  var d = document;
-  var sections = Array.prototype.slice.call(d.querySelectorAll('main section[id]'));
-  var tabs = Array.prototype.slice.call(d.querySelectorAll('[data-spy]'));
-  var ticking = false;
-
-  function update() {
-    ticking = false;
-    var probe = window.scrollY + window.innerHeight * 0.35;
-    var current = sections.length ? sections[0].id : '';
-    sections.forEach(function (s) {
-      if (s.getBoundingClientRect().top + window.scrollY <= probe) current = s.id;
-    });
-
-    /* At the bottom of the page the probe can still sit in the second-to-last
-       section, leaving the nav highlighting the wrong one. If we cannot scroll
-       further, the last section is the one being read. */
-    if (sections.length &&
-        window.innerHeight + window.scrollY >= d.documentElement.scrollHeight - 2) {
-      current = sections[sections.length - 1].id;
-    }
-    tabs.forEach(function (a) {
-      a.classList.toggle('on', a.getAttribute('href') === '#' + current);
-    });
-  }
-
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-  }, { passive: true });
-  update();
-
-  /* Link each source line to the thing it produces, both directions */
-  Array.prototype.slice.call(d.querySelectorAll('[data-out]')).forEach(function (line) {
-    var target = d.getElementById(line.getAttribute('data-out'));
-    if (!target) return;
-    function on() { line.classList.add('hl'); target.classList.add('hl'); }
-    function off() { line.classList.remove('hl'); target.classList.remove('hl'); }
-    [line, target].forEach(function (el) {
-      el.addEventListener('mouseenter', on);
-      el.addEventListener('mouseleave', off);
-      el.addEventListener('focusin', on);
-      el.addEventListener('focusout', off);
-    });
-  });
-
-  /* Theme toggle. The initial value is already applied by the inline head
-     script, so this only handles switching and persistence. */
-  var root = d.documentElement;
-  var toggle = d.querySelector('[data-theme-toggle]');
-  if (toggle) {
-    var applyTheme = function (t) {
-      root.setAttribute('data-theme', t);
-      try { localStorage.setItem('theme', t); } catch (err) {}
-      toggle.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-      toggle.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
-      var meta = d.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', t === 'dark' ? '#15181c' : '#fbfbf9');
-    };
-    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
-    toggle.addEventListener('click', function () {
-      applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    });
-  }
-
-  var yearEl = d.querySelector('[data-year]');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  var copyBtn = d.querySelector('[data-copy]');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function () {
-      var value = copyBtn.getAttribute('data-copy');
-      var label = copyBtn.textContent;
-
-      function done() {
-        copyBtn.classList.add('done');
-        copyBtn.textContent = 'Copied';
-        setTimeout(function () {
-          copyBtn.classList.remove('done');
-          copyBtn.textContent = label;
-        }, 1800);
-      }
-
-      function legacy() {
-        var t = d.createElement('textarea');
-        t.value = value;
-        t.setAttribute('readonly', '');
-        t.style.cssText = 'position:fixed;top:-1000px;opacity:0';
-        d.body.appendChild(t);
-        t.select();
-        try { d.execCommand('copy'); done(); } catch (err) {}
-        d.body.removeChild(t);
-      }
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(done).catch(legacy);
-      } else {
-        legacy();
-      }
-    });
-  }
-})();
-</script>
 </body>
 </html>
