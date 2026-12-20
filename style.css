@@ -204,6 +204,7 @@ h1 em { display: block; color: var(--blue); font-style: normal; }
 .slab.hot .stratum { transform: translateY(-9px); filter: drop-shadow(0 7px 9px #1680fa47); }
 .stack:has(.hot) .slab:not(.hot) { filter: saturate(.68) brightness(.94); }
 .callouts { color: var(--muted); pointer-events: none; }
+.callouts .mobile-line { display: none; }
 .callouts circle { fill: var(--paper); stroke-width: 2; }
 .callouts .active { color: var(--blue); stroke-width: 1.85; }
 .callouts .active circle { fill: var(--blue); stroke: var(--paper); stroke-width: 2.3; r: 5px; }
@@ -504,7 +505,11 @@ footer > span:last-child { margin-left: auto; }
   .actions { gap: 6vw; margin-top: 17px; }
   .primary { padding-inline: 1.1em; }
   .drawing { width: min(85vw, 366px); margin: 12px auto 14px; }
-  .drawing a { font-size: clamp(10.5px, 2.91vw, 13px); }
+  /* Center the layers at x=250 in the 500-unit viewBox, keeping the grid fixed. */
+  .stack .layers { transform: translateX(38px); }
+  .callouts .desktop-line { display: none; }
+  .callouts .mobile-line { display: inline; }
+  .drawing a { left: 80%; font-size: clamp(10.5px, 2.91vw, 13px); }
   .editor { font-size: clamp(11px, 3.1vw, 14px); line-height: 1.65; }
   .lines > * { padding-inline: 3em .6em; }
   .lines a { padding-block: .65em; }
